@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building a Low-Power ESP32 Weather Node with BME280 and MQTT Deep Sleep | Trace &amp; Thread</title>
+  <meta name="description" content="Step-by-step hardware and firmware tutorial: wire a BME280 I2C sensor to an ESP32, publish telemetry over MQTT, and extend battery life using RTC deep sleep.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://traceandthread.pages.dev/articles/esp32-bme280-mqtt-deep-sleep-weather-node/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Trace &amp; Thread">
+  <meta property="og:title" content="Building a Low-Power ESP32 Weather Node with BME280 and MQTT Deep Sleep | Trace &amp; Thread">
+  <meta property="og:description" content="Step-by-step hardware and firmware tutorial: wire a BME280 I2C sensor to an ESP32, publish telemetry over MQTT, and extend battery life using RTC deep sleep.">
+  <meta property="og:url" content="https://traceandthread.pages.dev/articles/esp32-bme280-mqtt-deep-sleep-weather-node/">
+  <meta property="og:image" content="https://traceandthread.pages.dev/assets/images/esp32-bme280-wiring.svg">
+  <meta property="article:published_time" content="2026-12-03">
+  <meta property="article:section" content="IoT &amp; Electronics">
+  <meta property="article:modified_time" content="2026-12-06">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Building a Low-Power ESP32 Weather Node with BME280 and MQTT Deep Sleep | Trace &amp; Thread">
+  <meta name="twitter:description" content="Step-by-step hardware and firmware tutorial: wire a BME280 I2C sensor to an ESP32, publish telemetry over MQTT, and extend battery life using RTC deep sleep.">
+  <meta name="twitter:image" content="https://traceandthread.pages.dev/assets/images/esp32-bme280-wiring.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5356297137891029"
+     crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Building a Low-Power ESP32 Weather Node with BME280 and MQTT Deep Sleep",
+  "description": "Step-by-step hardware and firmware tutorial: wire a BME280 I2C sensor to an ESP32, publish telemetry over MQTT, and extend battery life using RTC deep sleep.",
+  "image": "https://traceandthread.pages.dev/assets/images/esp32-bme280-wiring.svg",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-06",
+  "author": {
+    "@type": "Organization",
+    "name": "Trace & Thread Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Trace & Thread",
+    "url": "https://traceandthread.pages.dev",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://traceandthread.pages.dev/assets/images/favicon.svg"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://traceandthread.pages.dev/articles/esp32-bme280-mqtt-deep-sleep-weather-node/"
+  },
+  "articleSection": "IoT & Electronics",
+  "wordCount": 870
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://traceandthread.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "IoT & Electronics",
+      "item": "https://traceandthread.pages.dev/iot-electronics/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Building a Low-Power ESP32 Weather Node with BME280 and MQTT Deep Sleep",
+      "item": "https://traceandthread.pages.dev/articles/esp32-bme280-mqtt-deep-sleep-weather-node/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../index.html" aria-label="Trace &amp; Thread Home">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="20" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M7 8h10M12 8v8M7 16h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Trace &amp; Thread</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        Menu
+      </button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../../blog/">Blog</a></li>
+          <li><a href="../../tutorials/">Tutorials</a></li>
+          <li><a href="../../programming/">Programming</a></li>
+          <li><a href="../../iot-electronics/">IoT &amp; Electronics</a></li>
+          <li><a href="../../drone-technology/">Drone Technology</a></li>
+          <li><a href="../../about.html">About</a></li>
+          <li><a href="../../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <article class="article-shell container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../iot-electronics/">IoT &amp; Electronics</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Building a Low-Power ESP32 Weather Node with BME280 and MQTT Deep Sleep</span>
+  </nav>
+
+  <header class="article-header">
+    <div class="article-tags">
+      <a class="tag" href="../../iot-electronics/">IoT &amp; Electronics</a>
+      <span class="tag tag-tutorial">Tutorial</span>
+    </div>
+    <h1>Building a Low-Power ESP32 Weather Node with BME280 and MQTT Deep Sleep</h1>
+    <p class="article-subtitle">Step-by-step hardware and firmware tutorial: wire a BME280 I2C sensor to an ESP32, publish telemetry over MQTT, and extend battery life using RTC deep sleep.</p>
+    <div class="article-meta">
+      <span>By <strong>Trace &amp; Thread Editorial</strong></span>
+      <span>&middot; Published <time datetime="2026-12-03">Dec 3, 2026</time></span>
+      <span>&middot; Updated <time datetime="2026-12-06">Dec 6, 2026</time></span>
+      <span>&middot; 4 min read</span>
+    </div>
+  </header>
+
+  <figure class="article-figure">
+    <img src="../../assets/images/esp32-bme280-wiring.svg" alt="Wiring schematic connecting ESP32 3V3, GND, GPIO21 SDA, and GPIO22 SCL to a BME280 I2C breakout board"
+         width="800" height="400" decoding="async">
+    <figcaption>Standard 3.3V I2C connections between an ESP32 DevKit and a BME280 environmental sensor module.</figcaption>
+  </figure>
+
+  <aside class="ad-container" aria-label="Advertisement">
+  <span class="ad-label">Advertisement</span>
+  <div class="ad-slot-box" data-ad-position="article-top-banner">
+    <p class="ad-placeholder-note">Google AdSense display unit (article-top-banner)</p>
+    <!-- Replace the placeholder above with an AdSense ad unit after approval:
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-5356297137891029"
+         data-ad-slot="YOUR_AD_SLOT_ID"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>
+         (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+    -->
+  </div>
+</aside>
+
+  <div class="article-layout">
+    <div class="article-content">
+      <nav class="toc" aria-label="Table of contents">
+  <p class="toc-title">In this article</p>
+  <ol class="toc-list">
+    <li class="toc-main"><a href="#components-required">Components Required</a></li>
+    <li class="toc-main"><a href="#i2c-wiring-and-address-selection">I2C Wiring and Address Selection</a></li>
+    <li class="toc-main"><a href="#complete-esp32-firmware-arduino-framework">Complete ESP32 Firmware (Arduino Framework)</a></li>
+    <li class="toc-main"><a href="#estimating-real-battery-life">Estimating Real Battery Life</a></li>
+    <li class="toc-main"><a href="#troubleshooting-checklist">Troubleshooting Checklist</a></li>
+  </ol>
+</nav>
+      <p>Leaving an ESP32 connected continuously to Wi-Fi draws roughly 80 mA to 160 mA, draining a 2000 mAh Li-Ion cell in well under a day. For environmental monitoring—where temperature, humidity, and barometric pressure change slowly over minutes—waking briefly, publishing an MQTT packet, and entering <strong>deep sleep</strong> stretches runtime from hours to weeks or months depending on your voltage regulator.</p>
+
+<h2 id="components-required">Components Required</h2>
+<ul>
+  <li><strong>ESP32 development board</strong> (for battery nodes, choose a board with a low quiescent-current LDO such as FireBeetle or HT7333/MCP1700 rather than a generic AMS1117 regulator).</li>
+  <li><strong>BME280 breakout board</strong> (3.3V I2C version; verify it is a <strong>BME280</strong> and not a cheaper BMP280, which lacks humidity sensing).</li>
+  <li>Breadboard and four jumper wires.</li>
+  <li>Local MQTT broker (such as Eclipse Mosquitto on a Raspberry Pi or LAN host).</li>
+</ul>
+
+<div class="callout callout-warn">
+  <strong>Voltage warning:</strong> The Bosch BME280 silicon is strictly a <strong>3.3V device</strong> (absolute maximum 3.6V on VDD/VDDIO). Only connect <code>VCC</code> to the ESP32 <code>3V3</code> pin—never connect a bare 3.3V module to <code>5V</code> / <code>VIN</code> unless your specific breakout explicitly integrates an onboard 5V-to-3.3V LDO and logic level shifter.
+</div>
+
+<h2 id="i2c-wiring-and-address-selection">I2C Wiring and Address Selection</h2>
+<p>On standard ESP32 modules, the default Arduino <code>Wire</code> I2C bus maps SDA to <code>GPIO21</code> and SCL to <code>GPIO22</code>. Connect four pins between the ESP32 and the BME280:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>ESP32 Pin</th>
+      <th>BME280 Pin</th>
+      <th>Signal / Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>3V3</code></td>
+      <td><code>VCC</code> / <code>VIN</code></td>
+      <td>3.3V regulated supply</td>
+    </tr>
+    <tr>
+      <td><code>GND</code></td>
+      <td><code>GND</code></td>
+      <td>Common ground reference</td>
+    </tr>
+    <tr>
+      <td><code>GPIO21</code></td>
+      <td><code>SDA</code></td>
+      <td>I2C bidirectional data line</td>
+    </tr>
+    <tr>
+      <td><code>GPIO22</code></td>
+      <td><code>SCL</code></td>
+      <td>I2C clock line</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Most 4-pin BME280 breakouts hardwire the <code>SDO</code> pin to ground or VCC on the PCB, giving an I2C address of <code>0x76</code> or <code>0x77</code>. If initialization fails, test the alternate address or run a quick <code>Wire.beginTransmission()</code> I2C scan before assuming a damaged sensor.</p>
+
+<h2 id="complete-esp32-firmware-arduino-framework">Complete ESP32 Firmware (Arduino Framework)</h2>
+<p>Install the <code>Adafruit BME280 Library</code>, <code>Adafruit Unified Sensor</code>, and <code>PubSubClient</code> libraries in Arduino IDE or PlatformIO. Notice two critical optimization choices in the code below: setting a static IP skips DHCP negotiation (~1–2 seconds saved every wake cycle), and calling <code>client.loop()</code> plus a brief flush wait ensures the TCP packet leaves the Wi-Fi radio before sleeping.</p>
+
+<pre><code>#include &lt;WiFi.h&gt;
+#include &lt;Wire.h&gt;
+#include &lt;Adafruit_Sensor.h&gt;
+#include &lt;Adafruit_BME280.h&gt;
+#include &lt;PubSubClient.h&gt;
+
+// Network &amp; MQTT settings
+const char *WIFI_SSID = "YOUR_WIFI_SSID";
+const char *WIFI_PASS = "YOUR_WIFI_PASSWORD";
+const char *MQTT_HOST = "192.168.1.50";
+const uint16_t MQTT_PORT = 1883;
+const char *MQTT_TOPIC = "sensors/garden/bme280";
+
+// Static IP cuts wake time by skipping DHCP
+IPAddress local_IP(192, 168, 1, 120);
+IPAddress gateway(192, 168, 1, 1);
+IPAddress subnet(255, 255, 255, 0);
+
+// 10 minutes between readings
+constexpr uint64_t SLEEP_US = 600ULL * 1000000ULL;
+constexpr uint8_t BME_ADDR = 0x76;
+
+WiFiClient wifiClient;
+PubSubClient mqtt(wifiClient);
+Adafruit_BME280 bme;
+
+void enterDeepSleep() {
+  WiFi.disconnect(true);
+  WiFi.mode(WIFI_OFF);
+  esp_sleep_enable_timer_wakeup(SLEEP_US);
+  esp_deep_sleep_start();
+}
+
+void setup() {
+  Serial.begin(115200);
+  Wire.begin(21, 22);
+
+  if (!bme.begin(BME_ADDR)) {
+    Serial.println("BME280 not found at 0x76; check wiring or try 0x77.");
+    enterDeepSleep();
+  }
+
+  // Forced mode takes a single sample and puts the sensor back to sleep
+  bme.setSampling(
+    Adafruit_BME280::MODE_FORCED,
+    Adafruit_BME280::SAMPLING_X1,
+    Adafruit_BME280::SAMPLING_X1,
+    Adafruit_BME280::SAMPLING_X1,
+    Adafruit_BME280::FILTER_OFF
+  );
+  bme.takeForcedMeasurement();
+
+  const float tempC = bme.readTemperature();
+  const float humidity = bme.readHumidity();
+  const float pressureHpa = bme.readPressure() / 100.0F;
+
+  WiFi.mode(WIFI_STA);
+  WiFi.config(local_IP, gateway, subnet);
+  WiFi.begin(WIFI_SSID, WIFI_PASS);
+
+  unsigned long startMs = millis();
+  while (WiFi.status() != WL_CONNECTED &amp;&amp; (millis() - startMs) &lt; 8000) {
+    delay(50);
+  }
+
+  if (WiFi.status() == WL_CONNECTED) {
+    mqtt.setServer(MQTT_HOST, MQTT_PORT);
+    if (mqtt.connect("esp32-weather-node")) {
+      char payload[128];
+      snprintf(
+        payload,
+        sizeof(payload),
+        "{\"temp_c\":%.2f,\"humidity\":%.2f,\"pressure_hpa\":%.2f}",
+        tempC,
+        humidity,
+        pressureHpa
+      );
+      mqtt.publish(MQTT_TOPIC, payload, true);
+      mqtt.loop();
+      delay(80); // Allow TCP frame transmission before radio shutdown
+      mqtt.disconnect();
+    }
+  }
+
+  enterDeepSleep();
+}
+
+void loop() {
+  // Never reached; execution restarts at setup() on RTC wake.
+}</code></pre>
+
+<p>Observe that we allocate <code>char payload[128]</code> on the stack and use <code>snprintf</code> instead of Arduino&rsquo;s dynamic <code>String</code> concatenation, avoiding heap churn across wake cycles—a principle discussed further in our <a href="../../articles/pointers-memory-ownership-raii-c-cpp/">C and C++ memory ownership article</a>.</p>
+
+<h2 id="estimating-real-battery-life">Estimating Real Battery Life</h2>
+<p>Calculate average current draw across one 600-second cycle before choosing a battery:</p>
+<ol>
+  <li><strong>Active phase (~2.5 s):</strong> Wi-Fi association + MQTT publish averages roughly 100 mA. Energy per cycle: <code>100 mA &times; (2.5 / 3600) h = 0.0694 mAh</code>.</li>
+  <li><strong>Deep sleep phase (~597.5 s):</strong> A bare ESP32-WROOM module sleeps around 15 &mu;A, though standard USB-UART DevKit boards with AMS1117 regulators and CP2102 chips draw 3 mA to 10 mA even in deep sleep!</li>
+</ol>
+<p>That hardware detail explains why many first-time builds die in a week despite using deep sleep: on a generic DevKit, the regulator quiescent current dominates the sleep budget. Switching to an efficiency-focused board (sleeping around 30 &mu;A total) brings average current down to roughly <code>0.45 mA</code>, letting a healthy 2000 mAh cell run well over five months between charges.</p>
+
+<h2 id="troubleshooting-checklist">Troubleshooting Checklist</h2>
+<ul>
+  <li><strong>Sensor reads 0.00 or NaN:</strong> Confirm whether your breakout uses <code>0x77</code> instead of <code>0x76</code>, and verify solder joints on header pins (loose jumper headers on breadboards frequently drop SDA).</li>
+  <li><strong>MQTT message never arrives before sleep:</strong> Increase the flush delay from <code>80 ms</code> to <code>150 ms</code> or use QoS 0 without retaining stale readings while debugging with <code>mosquitto_sub -t "sensors/#" -v</code>.</li>
+  <li><strong>Board resets in brownout loop on Wi-Fi start:</strong> TX bursts peak above 300 mA. Add a 470 &mu;F electrolytic capacitor across <code>3V3</code> and <code>GND</code> near the ESP32 module and use short power leads.</li>
+</ul>
+<p>Looking for more hardware integration patterns? Check how Pixhawk flight controllers similarly isolate high-current power buses from sensitive I2C magnetometers in our <a href="../../articles/pixhawk-flight-controller-wiring-gps-calibration/">Pixhawk setup and wiring guide</a>.</p>
+      <hr class="section-divider">
+      <div class="share-bar" aria-label="Share this article">
+  <span class="share-label">Share:</span>
+  <a class="share-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftraceandthread.pages.dev%2Farticles%2Fesp32-bme280-mqtt-deep-sleep-weather-node%2F&amp;text=Building%20a%20Low-Power%20ESP32%20Weather%20Node%20with%20BME280%20and%20MQTT%20Deep%20Sleep" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftraceandthread.pages.dev%2Farticles%2Fesp32-bme280-mqtt-deep-sleep-weather-node%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  <a class="share-btn" href="https://www.reddit.com/submit?url=https%3A%2F%2Ftraceandthread.pages.dev%2Farticles%2Fesp32-bme280-mqtt-deep-sleep-weather-node%2F&amp;title=Building%20a%20Low-Power%20ESP32%20Weather%20Node%20with%20BME280%20and%20MQTT%20Deep%20Sleep" target="_blank" rel="noopener noreferrer">Reddit</a>
+  <a class="share-btn" href="mailto:?subject=Building%20a%20Low-Power%20ESP32%20Weather%20Node%20with%20BME280%20and%20MQTT%20Deep%20Sleep&amp;body=https%3A%2F%2Ftraceandthread.pages.dev%2Farticles%2Fesp32-bme280-mqtt-deep-sleep-weather-node%2F">Email</a>
+  <button class="share-btn copy-link-btn" type="button" data-copy-url="https://traceandthread.pages.dev/articles/esp32-bme280-mqtt-deep-sleep-weather-node/">Copy link</button>
+  <span class="copy-status" role="status" aria-live="polite"></span>
+</div>
+    </div>
+  </div>
+
+  <aside class="ad-container" aria-label="Advertisement">
+  <span class="ad-label">Advertisement</span>
+  <div class="ad-slot-box" data-ad-position="article-bottom-banner">
+    <p class="ad-placeholder-note">Google AdSense display unit (article-bottom-banner)</p>
+    <!-- Replace the placeholder above with an AdSense ad unit after approval:
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-5356297137891029"
+         data-ad-slot="YOUR_AD_SLOT_ID"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>
+         (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+    -->
+  </div>
+</aside>
+
+  <section class="related-section" aria-label="Related articles">
+    <h2>Related Articles</h2>
+    <div class="grid-3">
+      <article class="article-card" data-category="drone-technology" data-tutorial="true">
+  
+  <div class="card-body">
+    <div class="card-meta">
+      <a class="tag" href="../../drone-technology/">Drone Technology</a>
+      <span class="tag tag-tutorial">Tutorial</span>
+      <time datetime="2026-12-06">Dec 6, 2026</time>
+      <span>&middot; 4 min read</span>
+    </div>
+    <h3 class="card-title"><a href="../../articles/pixhawk-flight-controller-wiring-gps-calibration/">Pixhawk Flight Controller Setup: Wiring, GPS Calibration, and Pre-Arm Checks</a></h3>
+    <p class="card-excerpt">Configure a Pixhawk flight controller cleanly from bench wiring to outdoor compass calibration, motor direction testing, and troubleshooting pre-arm errors.</p>
+  </div>
+</article>
+<article class="article-card" data-category="programming" data-tutorial="true">
+  
+  <div class="card-body">
+    <div class="card-meta">
+      <a class="tag" href="../../programming/">Programming</a>
+      <span class="tag tag-tutorial">Tutorial</span>
+      <time datetime="2026-11-28">Nov 28, 2026</time>
+      <span>&middot; 5 min read</span>
+    </div>
+    <h3 class="card-title"><a href="../../articles/pointers-memory-ownership-raii-c-cpp/">Pointers, Stack vs. Heap Memory, and RAII in C and C++</a></h3>
+    <p class="card-excerpt">Learn why manual malloc/free calls break on early returns and exceptions, and how RAII and std::unique_ptr guarantee deterministic cleanup without garbage collection.</p>
+  </div>
+</article>
+<article class="article-card" data-category="programming" data-tutorial="false">
+  
+  <div class="card-body">
+    <div class="card-meta">
+      <a class="tag" href="../../programming/">Programming</a>
+      
+      <time datetime="2026-11-22">Nov 22, 2026</time>
+      <span>&middot; 3 min read</span>
+    </div>
+    <h3 class="card-title"><a href="../../articles/java-concurrency-threads-locks-virtual-threads/">Java Concurrency Fundamentals: Threads, Synchronized Locks, and Virtual Threads</a></h3>
+    <p class="card-excerpt">A grounded guide to Java memory visibility, synchronized vs. ReentrantLock, Atomic variables, and scaling high-concurrency I/O with Virtual Threads.</p>
+  </div>
+</article>
+    </div>
+  </section>
+</article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <p class="footer-heading">Trace &amp; Thread</p>
+        <p class="footer-copy">Practical engineering notes on programming, embedded electronics, and autonomous flight systems.</p>
+        <p class="footer-meta">Contact: <a href="mailto:editorial@traceandthread.dev">editorial@traceandthread.dev</a></p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Topics</p>
+        <ul class="footer-links">
+          <li><a href="../../articles/">Articles Index</a></li>
+          <li><a href="../../blog/">All Articles</a></li>
+          <li><a href="../../tutorials/">Tutorials</a></li>
+          <li><a href="../../programming/">Programming</a></li>
+          <li><a href="../../iot-electronics/">IoT &amp; Electronics</a></li>
+          <li><a href="../../drone-technology/">Drone Technology</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Site Information</p>
+        <ul class="footer-links">
+          <li><a href="../../about.html">About Us</a></li>
+          <li><a href="../../contact.html">Contact Us</a></li>
+          <li><a href="../../privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="../../terms-and-conditions.html">Terms &amp; Conditions</a></li>
+          <li><a href="../../disclaimer.html">Disclaimer</a></li>
+          <li><a href="../../sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Trace &amp; Thread. Built as a lightweight static publication.</p>
+    </div>
+  </footer>
+  <script src="../../assets/js/script.js" defer></script>
+</body>
+</html>

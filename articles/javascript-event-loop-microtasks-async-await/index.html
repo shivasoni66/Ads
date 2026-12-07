@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript Event Loop, Microtasks, and Async/Await Execution Order | Trace &amp; Thread</title>
+  <meta name="description" content="Understand exactly how JavaScript schedules synchronous call stack frames, Promise microtasks, timers, and async/await continuations without race conditions.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://traceandthread.pages.dev/articles/javascript-event-loop-microtasks-async-await/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Trace &amp; Thread">
+  <meta property="og:title" content="JavaScript Event Loop, Microtasks, and Async/Await Execution Order | Trace &amp; Thread">
+  <meta property="og:description" content="Understand exactly how JavaScript schedules synchronous call stack frames, Promise microtasks, timers, and async/await continuations without race conditions.">
+  <meta property="og:url" content="https://traceandthread.pages.dev/articles/javascript-event-loop-microtasks-async-await/">
+  <meta property="og:image" content="https://traceandthread.pages.dev/assets/images/js-event-loop-queues.svg">
+  <meta property="article:published_time" content="2026-11-15">
+  <meta property="article:section" content="Programming">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JavaScript Event Loop, Microtasks, and Async/Await Execution Order | Trace &amp; Thread">
+  <meta name="twitter:description" content="Understand exactly how JavaScript schedules synchronous call stack frames, Promise microtasks, timers, and async/await continuations without race conditions.">
+  <meta name="twitter:image" content="https://traceandthread.pages.dev/assets/images/js-event-loop-queues.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5356297137891029"
+     crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "JavaScript Event Loop, Microtasks, and Async/Await Execution Order",
+  "description": "Understand exactly how JavaScript schedules synchronous call stack frames, Promise microtasks, timers, and async/await continuations without race conditions.",
+  "image": "https://traceandthread.pages.dev/assets/images/js-event-loop-queues.svg",
+  "datePublished": "2026-11-15",
+  "dateModified": "2026-11-15",
+  "author": {
+    "@type": "Organization",
+    "name": "Trace & Thread Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Trace & Thread",
+    "url": "https://traceandthread.pages.dev",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://traceandthread.pages.dev/assets/images/favicon.svg"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://traceandthread.pages.dev/articles/javascript-event-loop-microtasks-async-await/"
+  },
+  "articleSection": "Programming",
+  "wordCount": 670
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://traceandthread.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Programming",
+      "item": "https://traceandthread.pages.dev/programming/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "JavaScript Event Loop, Microtasks, and Async/Await Execution Order",
+      "item": "https://traceandthread.pages.dev/articles/javascript-event-loop-microtasks-async-await/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../index.html" aria-label="Trace &amp; Thread Home">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="20" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M7 8h10M12 8v8M7 16h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Trace &amp; Thread</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        Menu
+      </button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../../blog/">Blog</a></li>
+          <li><a href="../../tutorials/">Tutorials</a></li>
+          <li><a href="../../programming/">Programming</a></li>
+          <li><a href="../../iot-electronics/">IoT &amp; Electronics</a></li>
+          <li><a href="../../drone-technology/">Drone Technology</a></li>
+          <li><a href="../../about.html">About</a></li>
+          <li><a href="../../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <article class="article-shell container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../programming/">Programming</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">JavaScript Event Loop, Microtasks, and Async/Await Execution Order</span>
+  </nav>
+
+  <header class="article-header">
+    <div class="article-tags">
+      <a class="tag" href="../../programming/">Programming</a>
+      
+    </div>
+    <h1>JavaScript Event Loop, Microtasks, and Async/Await Execution Order</h1>
+    <p class="article-subtitle">Understand exactly how JavaScript schedules synchronous call stack frames, Promise microtasks, timers, and async/await continuations without race conditions.</p>
+    <div class="article-meta">
+      <span>By <strong>Trace &amp; Thread Editorial</strong></span>
+      <span>&middot; Published <time datetime="2026-11-15">Nov 15, 2026</time></span>
+      
+      <span>&middot; 3 min read</span>
+    </div>
+  </header>
+
+  <figure class="article-figure">
+    <img src="../../assets/images/js-event-loop-queues.svg" alt="Diagram showing Call Stack, Microtask Queue, and Macrotask Queue execution order in JavaScript"
+         width="800" height="400" decoding="async">
+    <figcaption>After each synchronous call stack finishes, the runtime drains the entire Microtask Queue before taking one Task from the Macrotask Queue.</figcaption>
+  </figure>
+
+  <aside class="ad-container" aria-label="Advertisement">
+  <span class="ad-label">Advertisement</span>
+  <div class="ad-slot-box" data-ad-position="article-top-banner">
+    <p class="ad-placeholder-note">Google AdSense display unit (article-top-banner)</p>
+    <!-- Replace the placeholder above with an AdSense ad unit after approval:
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-5356297137891029"
+         data-ad-slot="YOUR_AD_SLOT_ID"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>
+         (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+    -->
+  </div>
+</aside>
+
+  <div class="article-layout">
+    <div class="article-content">
+      <nav class="toc" aria-label="Table of contents">
+  <p class="toc-title">In this article</p>
+  <ol class="toc-list">
+    <li class="toc-main"><a href="#the-single-threaded-call-stack">The Single-Threaded Call Stack</a></li>
+    <li class="toc-main"><a href="#tasks-vs-microtasks-who-runs-first">Tasks vs. Microtasks: Who Runs First?</a></li>
+    <li class="toc-main"><a href="#how-async-await-maps-to-promises">How Async/Await Maps to Promises</a></li>
+    <li class="toc-main"><a href="#common-async-pitfalls-in-production">Common Async Pitfalls in Production</a></li>
+    <li class="toc-sub"><a href="#1-sequential-await-waterfalls">1. Sequential Await Waterfalls</a></li>
+    <li class="toc-sub"><a href="#2-microtask-starvation">2. Microtask Starvation</a></li>
+    <li class="toc-sub"><a href="#3-unhandled-rejections-in-fire-and-forget-loops">3. Unhandled Rejections in Fire-and-Forget Loops</a></li>
+  </ol>
+</nav>
+      <p>JavaScript executes user code on a single main thread per browsing context or Node.js isolate, yet browsers stay responsive during network requests and timers. That responsiveness relies on a deterministic scheduling loop between the <strong>Call Stack</strong>, the <strong>Microtask Queue</strong>, and the <strong>Task (Macrotask) Queue</strong>. Misunderstanding the priority between those two queues is one of the most frequent sources of subtle UI ordering bugs.</p>
+
+<h2 id="the-single-threaded-call-stack">The Single-Threaded Call Stack</h2>
+<p>Every synchronous function call pushes a frame onto the Call Stack and pops it on return. Because JavaScript runtimes enforce <em>run-to-completion</em> semantics, no timer callback, click handler, or resolved <code>Promise</code> can interrupt a synchronous function midway through execution. A heavy synchronous loop freezes rendering and user input until the stack returns to empty.</p>
+
+<h2 id="tasks-vs-microtasks-who-runs-first">Tasks vs. Microtasks: Who Runs First?</h2>
+<p>When asynchronous operations finish, the host environment (the browser or libuv in Node.js) places callbacks into queues:</p>
+<ul>
+  <li><strong>Macrotask (Task) Queue:</strong> Includes <code>setTimeout</code>, <code>setInterval</code>, DOM event callbacks, and <code>MessageChannel</code>. The event loop dequeues <strong>one</strong> task per tick, runs it until the Call Stack clears, and then checks rendering.</li>
+  <li><strong>Microtask Queue:</strong> Includes <code>Promise.then</code> / <code>catch</code> / <code>finally</code> callbacks, <code>queueMicrotask()</code>, and <code>MutationObserver</code> callbacks. Crucially, the engine drains the <strong>entire</strong> microtask queue right after the current Call Stack clears—before the next macrotask and before the browser paints the next frame.</li>
+</ul>
+
+<pre><code>console.log("1: script start");
+
+setTimeout(() =&gt; {
+  console.log("2: setTimeout callback");
+}, 0);
+
+Promise.resolve()
+  .then(() =&gt; {
+    console.log("3: first promise microtask");
+  })
+  .then(() =&gt; {
+    console.log("4: chained promise microtask");
+  });
+
+console.log("5: script end");</code></pre>
+
+<p>Running the snippet above always produces this exact order:</p>
+<pre><code>1: script start
+5: script end
+3: first promise microtask
+4: chained promise microtask
+2: setTimeout callback</code></pre>
+<p>Notice that <code>4</code> runs before <code>2</code> even though <code>setTimeout(..., 0)</code> was registered earlier. While draining the microtask queue, the first <code>.then()</code> schedules a second microtask, and the loop keeps draining newly added microtasks until the microtask queue is completely empty.</p>
+
+<h2 id="how-async-await-maps-to-promises">How Async/Await Maps to Promises</h2>
+<p>The <code>async</code> and <code>await</code> keywords are syntactic sugar over Promises and generators, not multi-threaded blocking waits. Everything inside an <code>async</code> function <em>before</em> the first <code>await</code> runs synchronously as soon as you call the function. Everything <em>after</em> <code>await</code> is wrapped into a microtask continuation scheduled when the awaited Promise settles.</p>
+
+<pre><code>async function loadConfig() {
+  console.log("A: inside loadConfig before await");
+  const data = await Promise.resolve({ retries: 3 });
+  console.log("B: resumed after await", data.retries);
+}
+
+console.log("Start");
+loadConfig();
+console.log("After calling loadConfig");</code></pre>
+
+<p>Expected console sequence:</p>
+<pre><code>Start
+A: inside loadConfig before await
+After calling loadConfig
+B: resumed after await 3</code></pre>
+
+<p>If an <code>await</code> receives a non-Promise primitive like <code>await 42</code>, the runtime still wraps it in <code>Promise.resolve(42)</code> and yields until the microtask checkpoint—so execution after <code>await</code> is always asynchronous.</p>
+
+<h2 id="common-async-pitfalls-in-production">Common Async Pitfalls in Production</h2>
+
+<h3 id="1-sequential-await-waterfalls">1. Sequential Await Waterfalls</h3>
+<p>Awaiting independent network calls one after another turns concurrent I/O into serialized latency:</p>
+<pre><code>// Slow: waits for user request before starting permissions request
+const user = await fetchJson("/api/user");
+const perms = await fetchJson("/api/permissions");
+
+// Fast: launches both requests immediately and awaits together
+const [userFast, permsFast] = await Promise.all([
+  fetchJson("/api/user"),
+  fetchJson("/api/permissions"),
+]);</code></pre>
+<p>Use <code>Promise.allSettled()</code> instead of <code>Promise.all()</code> when one non-critical request failing should not abort handling the other results.</p>
+
+<h3 id="2-microtask-starvation">2. Microtask Starvation</h3>
+<p>Because the event loop refuses to move to painting or input tasks while microtasks remain, recursively scheduling <code>queueMicrotask</code> or resolved Promises locks up the browser tab just like an infinite <code>while (true)</code> loop. If you need to split heavy work into chunks without blocking clicks or paint frames, yield via <code>setTimeout(fn, 0)</code> or <code>scheduler.yield()</code> (where supported) so the browser gets a render and input opportunity between chunks.</p>
+
+<h3 id="3-unhandled-rejections-in-fire-and-forget-loops">3. Unhandled Rejections in Fire-and-Forget Loops</h3>
+<p>Always attach a <code>try/catch</code> inside <code>async</code> event handlers or chain <code>.catch()</code> on detached Promises. In modern Node.js runtimes, an unhandled Promise rejection terminates the process by default rather than failing silently.</p>
+
+<p>If you are comparing JavaScript&rsquo;s single-threaded cooperative event loop with JVM thread scheduling, read our guide on <a href="../../articles/java-concurrency-threads-locks-virtual-threads/">Java Platform Threads and Virtual Threads</a>, or see how deterministic resource cleanup works without an event loop in <a href="../../articles/pointers-memory-ownership-raii-c-cpp/">C++ RAII memory ownership</a>.</p>
+      <hr class="section-divider">
+      <div class="share-bar" aria-label="Share this article">
+  <span class="share-label">Share:</span>
+  <a class="share-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftraceandthread.pages.dev%2Farticles%2Fjavascript-event-loop-microtasks-async-await%2F&amp;text=JavaScript%20Event%20Loop%2C%20Microtasks%2C%20and%20Async%2FAwait%20Execution%20Order" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftraceandthread.pages.dev%2Farticles%2Fjavascript-event-loop-microtasks-async-await%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  <a class="share-btn" href="https://www.reddit.com/submit?url=https%3A%2F%2Ftraceandthread.pages.dev%2Farticles%2Fjavascript-event-loop-microtasks-async-await%2F&amp;title=JavaScript%20Event%20Loop%2C%20Microtasks%2C%20and%20Async%2FAwait%20Execution%20Order" target="_blank" rel="noopener noreferrer">Reddit</a>
+  <a class="share-btn" href="mailto:?subject=JavaScript%20Event%20Loop%2C%20Microtasks%2C%20and%20Async%2FAwait%20Execution%20Order&amp;body=https%3A%2F%2Ftraceandthread.pages.dev%2Farticles%2Fjavascript-event-loop-microtasks-async-await%2F">Email</a>
+  <button class="share-btn copy-link-btn" type="button" data-copy-url="https://traceandthread.pages.dev/articles/javascript-event-loop-microtasks-async-await/">Copy link</button>
+  <span class="copy-status" role="status" aria-live="polite"></span>
+</div>
+    </div>
+  </div>
+
+  <aside class="ad-container" aria-label="Advertisement">
+  <span class="ad-label">Advertisement</span>
+  <div class="ad-slot-box" data-ad-position="article-bottom-banner">
+    <p class="ad-placeholder-note">Google AdSense display unit (article-bottom-banner)</p>
+    <!-- Replace the placeholder above with an AdSense ad unit after approval:
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-5356297137891029"
+         data-ad-slot="YOUR_AD_SLOT_ID"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>
+         (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+    -->
+  </div>
+</aside>
+
+  <section class="related-section" aria-label="Related articles">
+    <h2>Related Articles</h2>
+    <div class="grid-3">
+      <article class="article-card" data-category="programming" data-tutorial="false">
+  
+  <div class="card-body">
+    <div class="card-meta">
+      <a class="tag" href="../../programming/">Programming</a>
+      
+      <time datetime="2026-11-22">Nov 22, 2026</time>
+      <span>&middot; 3 min read</span>
+    </div>
+    <h3 class="card-title"><a href="../../articles/java-concurrency-threads-locks-virtual-threads/">Java Concurrency Fundamentals: Threads, Synchronized Locks, and Virtual Threads</a></h3>
+    <p class="card-excerpt">A grounded guide to Java memory visibility, synchronized vs. ReentrantLock, Atomic variables, and scaling high-concurrency I/O with Virtual Threads.</p>
+  </div>
+</article>
+<article class="article-card" data-category="programming" data-tutorial="true">
+  
+  <div class="card-body">
+    <div class="card-meta">
+      <a class="tag" href="../../programming/">Programming</a>
+      <span class="tag tag-tutorial">Tutorial</span>
+      <time datetime="2026-11-28">Nov 28, 2026</time>
+      <span>&middot; 5 min read</span>
+    </div>
+    <h3 class="card-title"><a href="../../articles/pointers-memory-ownership-raii-c-cpp/">Pointers, Stack vs. Heap Memory, and RAII in C and C++</a></h3>
+    <p class="card-excerpt">Learn why manual malloc/free calls break on early returns and exceptions, and how RAII and std::unique_ptr guarantee deterministic cleanup without garbage collection.</p>
+  </div>
+</article>
+<article class="article-card" data-category="drone-technology" data-tutorial="true">
+  
+  <div class="card-body">
+    <div class="card-meta">
+      <a class="tag" href="../../drone-technology/">Drone Technology</a>
+      <span class="tag tag-tutorial">Tutorial</span>
+      <time datetime="2026-12-06">Dec 6, 2026</time>
+      <span>&middot; 4 min read</span>
+    </div>
+    <h3 class="card-title"><a href="../../articles/pixhawk-flight-controller-wiring-gps-calibration/">Pixhawk Flight Controller Setup: Wiring, GPS Calibration, and Pre-Arm Checks</a></h3>
+    <p class="card-excerpt">Configure a Pixhawk flight controller cleanly from bench wiring to outdoor compass calibration, motor direction testing, and troubleshooting pre-arm errors.</p>
+  </div>
+</article>
+    </div>
+  </section>
+</article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <p class="footer-heading">Trace &amp; Thread</p>
+        <p class="footer-copy">Practical engineering notes on programming, embedded electronics, and autonomous flight systems.</p>
+        <p class="footer-meta">Contact: <a href="mailto:editorial@traceandthread.dev">editorial@traceandthread.dev</a></p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Topics</p>
+        <ul class="footer-links">
+          <li><a href="../../articles/">Articles Index</a></li>
+          <li><a href="../../blog/">All Articles</a></li>
+          <li><a href="../../tutorials/">Tutorials</a></li>
+          <li><a href="../../programming/">Programming</a></li>
+          <li><a href="../../iot-electronics/">IoT &amp; Electronics</a></li>
+          <li><a href="../../drone-technology/">Drone Technology</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Site Information</p>
+        <ul class="footer-links">
+          <li><a href="../../about.html">About Us</a></li>
+          <li><a href="../../contact.html">Contact Us</a></li>
+          <li><a href="../../privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="../../terms-and-conditions.html">Terms &amp; Conditions</a></li>
+          <li><a href="../../disclaimer.html">Disclaimer</a></li>
+          <li><a href="../../sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Trace &amp; Thread. Built as a lightweight static publication.</p>
+    </div>
+  </footer>
+  <script src="../../assets/js/script.js" defer></script>
+</body>
+</html>

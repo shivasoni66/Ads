@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trace &amp; Thread — Programming, IoT &amp; Drone Engineering Blog</title>
+  <meta name="description" content="Original tutorials, programming deep dives in C++, Java, and JavaScript, ESP32 hardware builds, and Pixhawk drone engineering guides.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://traceandthread.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Trace &amp; Thread">
+  <meta property="og:title" content="Trace &amp; Thread — Programming, IoT &amp; Drone Engineering Blog">
+  <meta property="og:description" content="Original tutorials, programming deep dives in C++, Java, and JavaScript, ESP32 hardware builds, and Pixhawk drone engineering guides.">
+  <meta property="og:url" content="https://traceandthread.pages.dev/">
+  <meta property="og:image" content="https://traceandthread.pages.dev/assets/images/og-cover.svg">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Trace &amp; Thread — Programming, IoT &amp; Drone Engineering Blog">
+  <meta name="twitter:description" content="Original tutorials, programming deep dives in C++, Java, and JavaScript, ESP32 hardware builds, and Pixhawk drone engineering guides.">
+  <meta name="twitter:image" content="https://traceandthread.pages.dev/assets/images/og-cover.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5356297137891029"
+     crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Trace & Thread",
+  "url": "https://traceandthread.pages.dev/",
+  "description": "Original tutorials, programming deep dives in C++, Java, and JavaScript, ESP32 hardware builds, and Pixhawk drone engineering guides."
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Trace & Thread",
+  "url": "https://traceandthread.pages.dev/",
+  "email": "editorial@traceandthread.dev",
+  "logo": "https://traceandthread.pages.dev/assets/images/favicon.svg"
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="index.html" aria-label="Trace &amp; Thread Home">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="20" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M7 8h10M12 8v8M7 16h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Trace &amp; Thread</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        Menu
+      </button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="is-active" aria-current="page">Home</a></li>
+          <li><a href="blog/">Blog</a></li>
+          <li><a href="tutorials/">Tutorials</a></li>
+          <li><a href="programming/">Programming</a></li>
+          <li><a href="iot-electronics/">IoT &amp; Electronics</a></li>
+          <li><a href="drone-technology/">Drone Technology</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <section class="hero container">
+  <p class="eyebrow">Engineering &amp; Hardware Notes</p>
+  <h1>Trace &amp; Thread</h1>
+  <p class="lead">Practical engineering notes on programming, embedded electronics, and autonomous flight systems.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="blog/">Browse all articles</a>
+    <a class="btn btn-secondary" href="tutorials/">Step-by-step tutorials</a>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="section-header">
+    <h2>Featured Articles</h2>
+    <a class="section-link" href="blog/">View archive &rarr;</a>
+  </div>
+  <div class="grid-2">
+    <article class="article-card" data-category="drone-technology" data-tutorial="true">
+  <a class="card-media" href="articles/pixhawk-flight-controller-wiring-gps-calibration/"><img src="assets/images/pixhawk-subsystem-wiring.svg" alt="Block diagram showing Pixhawk flight controller connections to Power Module, GPS/Compass, RC Receiver, Telemetry Radio, and ESC outputs" width="800" height="400" decoding="async"></a>
+  <div class="card-body">
+    <div class="card-meta">
+      <a class="tag" href="drone-technology/">Drone Technology</a>
+      <span class="tag tag-tutorial">Tutorial</span>
+      <time datetime="2026-12-06">Dec 6, 2026</time>
+      <span>&middot; 4 min read</span>
+    </div>
+    <h3 class="card-title"><a href="articles/pixhawk-flight-controller-wiring-gps-calibration/">Pixhawk Flight Controller Setup: Wiring, GPS Calibration, and Pre-Arm Checks</a></h3>
+    <p class="card-excerpt">Configure a Pixhawk flight controller cleanly from bench wiring to outdoor compass calibration, motor direction testing, and troubleshooting pre-arm errors.</p>
+  </div>
+</article>
+<article class="article-card" data-category="programming" data-tutorial="true">
+  <a class="card-media" href="articles/pointers-memory-ownership-raii-c-cpp/"><img src="assets/images/cpp-stack-heap-raii.svg" alt="Diagram comparing stack frame lifetimes and heap allocation managed by std::unique_ptr in C++" width="800" height="400" loading="lazy" decoding="async"></a>
+  <div class="card-body">
+    <div class="card-meta">
+      <a class="tag" href="programming/">Programming</a>
+      <span class="tag tag-tutorial">Tutorial</span>
+      <time datetime="2026-11-28">Nov 28, 2026</time>
+      <span>&middot; 5 min read</span>
+    </div>
+    <h3 class="card-title"><a href="articles/pointers-memory-ownership-raii-c-cpp/">Pointers, Stack vs. Heap Memory, and RAII in C and C++</a></h3>
+    <p class="card-excerpt">Learn why manual malloc/free calls break on early returns and exceptions, and how RAII and std::unique_ptr guarantee deterministic cleanup without garbage collection.</p>
+  </div>
+</article>
+  </div>
+</section>
+
+<div class="container">
+  <aside class="ad-container" aria-label="Advertisement">
+  <span class="ad-label">Advertisement</span>
+  <div class="ad-slot-box" data-ad-position="home-mid-leaderboard">
+    <p class="ad-placeholder-note">Google AdSense display unit (home-mid-leaderboard)</p>
+    <!-- Replace the placeholder above with an AdSense ad unit after approval:
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-5356297137891029"
+         data-ad-slot="YOUR_AD_SLOT_ID"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>
+         (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+    -->
+  </div>
+</aside>
+</div>
+
+<section class="section container">
+  <div class="section-header">
+    <h2>Latest Articles</h2>
+    <a class="section-link" href="blog/">All posts (5) &rarr;</a>
+  </div>
+  <div class="article-list">
+    <article class="article-card" data-category="drone-technology" data-tutorial="true">
+  
+  <div class="card-body">
+    <div class="card-meta">
+      <a class="tag" href="drone-technology/">Drone Technology</a>
+      <span class="tag tag-tutorial">Tutorial</span>
+      <time datetime="2026-12-06">Dec 6, 2026</time>
+      <span>&middot; 4 min read</span>
+    </div>
+    <h3 class="card-title"><a href="articles/pixhawk-flight-controller-wiring-gps-calibration/">Pixhawk Flight Controller Setup: Wiring, GPS Calibration, and Pre-Arm Checks</a></h3>
+    <p class="card-excerpt">Configure a Pixhawk flight controller cleanly from bench wiring to outdoor compass calibration, motor direction testing, and troubleshooting pre-arm errors.</p>
+  </div>
+</article>
+<article class="article-card" data-category="iot-electronics" data-tutorial="true">
+  
+  <div class="card-body">
+    <div class="card-meta">
+      <a class="tag" href="iot-electronics/">IoT &amp; Electronics</a>
+      <span class="tag tag-tutorial">Tutorial</span>
+      <time datetime="2026-12-03">Dec 3, 2026</time>
+      <span>&middot; 4 min read</span>
+    </div>
+    <h3 class="card-title"><a href="articles/esp32-bme280-mqtt-deep-sleep-weather-node/">Building a Low-Power ESP32 Weather Node with BME280 and MQTT Deep Sleep</a></h3>
+    <p class="card-excerpt">Wire a BME280 sensor over I2C to an ESP32, read temperature, humidity, and barometric pressure, publish JSON via MQTT, and cut idle draw with deep sleep.</p>
+  </div>
+</article>
+<article class="article-card" data-category="programming" data-tutorial="true">
+  
+  <div class="card-body">
+    <div class="card-meta">
+      <a class="tag" href="programming/">Programming</a>
+      <span class="tag tag-tutorial">Tutorial</span>
+      <time datetime="2026-11-28">Nov 28, 2026</time>
+      <span>&middot; 5 min read</span>
+    </div>
+    <h3 class="card-title"><a href="articles/pointers-memory-ownership-raii-c-cpp/">Pointers, Stack vs. Heap Memory, and RAII in C and C++</a></h3>
+    <p class="card-excerpt">Learn why manual malloc/free calls break on early returns and exceptions, and how RAII and std::unique_ptr guarantee deterministic cleanup without garbage collection.</p>
+  </div>
+</article>
+<article class="article-card" data-category="programming" data-tutorial="false">
+  
+  <div class="card-body">
+    <div class="card-meta">
+      <a class="tag" href="programming/">Programming</a>
+      
+      <time datetime="2026-11-22">Nov 22, 2026</time>
+      <span>&middot; 3 min read</span>
+    </div>
+    <h3 class="card-title"><a href="articles/java-concurrency-threads-locks-virtual-threads/">Java Concurrency Fundamentals: Threads, Synchronized Locks, and Virtual Threads</a></h3>
+    <p class="card-excerpt">A grounded guide to Java memory visibility, synchronized vs. ReentrantLock, Atomic variables, and scaling high-concurrency I/O with Virtual Threads.</p>
+  </div>
+</article>
+<article class="article-card" data-category="programming" data-tutorial="false">
+  
+  <div class="card-body">
+    <div class="card-meta">
+      <a class="tag" href="programming/">Programming</a>
+      
+      <time datetime="2026-11-15">Nov 15, 2026</time>
+      <span>&middot; 3 min read</span>
+    </div>
+    <h3 class="card-title"><a href="articles/javascript-event-loop-microtasks-async-await/">JavaScript Event Loop, Microtasks, and Async/Await Execution Order</a></h3>
+    <p class="card-excerpt">Trace why Promise callbacks run before setTimeout(fn, 0), how async/await splits functions into microtasks, and how to prevent main-thread starvation.</p>
+  </div>
+</article>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="section-header">
+    <h2>Technology Categories</h2>
+  </div>
+  <div class="grid-3">
+    <a class="category-card" href="programming/">
+  <h3>Programming</h3>
+  <p>In-depth guides on C, C++, Java, JavaScript, memory safety, concurrency, and software architecture.</p>
+  <span class="category-count">3 articles &rarr;</span>
+</a><a class="category-card" href="iot-electronics/">
+  <h3>IoT &amp; Electronics</h3>
+  <p>Hands-on ESP32, Arduino, I2C/SPI sensor wiring, low-power design, and MQTT telemetry builds.</p>
+  <span class="category-count">1 article &rarr;</span>
+</a><a class="category-card" href="drone-technology/">
+  <h3>Drone Technology</h3>
+  <p>Pixhawk flight controllers, GPS/compass calibration, telemetry links, and multirotor safety checks.</p>
+  <span class="category-count">1 article &rarr;</span>
+</a>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="section-header">
+    <h2>Popular Tutorials</h2>
+    <a class="section-link" href="tutorials/">All tutorials &rarr;</a>
+  </div>
+  <div class="grid-3">
+    <article class="article-card" data-category="drone-technology" data-tutorial="true">
+  
+  <div class="card-body">
+    <div class="card-meta">
+      <a class="tag" href="drone-technology/">Drone Technology</a>
+      <span class="tag tag-tutorial">Tutorial</span>
+      <time datetime="2026-12-06">Dec 6, 2026</time>
+      <span>&middot; 4 min read</span>
+    </div>
+    <h3 class="card-title"><a href="articles/pixhawk-flight-controller-wiring-gps-calibration/">Pixhawk Flight Controller Setup: Wiring, GPS Calibration, and Pre-Arm Checks</a></h3>
+    <p class="card-excerpt">Configure a Pixhawk flight controller cleanly from bench wiring to outdoor compass calibration, motor direction testing, and troubleshooting pre-arm errors.</p>
+  </div>
+</article>
+<article class="article-card" data-category="iot-electronics" data-tutorial="true">
+  
+  <div class="card-body">
+    <div class="card-meta">
+      <a class="tag" href="iot-electronics/">IoT &amp; Electronics</a>
+      <span class="tag tag-tutorial">Tutorial</span>
+      <time datetime="2026-12-03">Dec 3, 2026</time>
+      <span>&middot; 4 min read</span>
+    </div>
+    <h3 class="card-title"><a href="articles/esp32-bme280-mqtt-deep-sleep-weather-node/">Building a Low-Power ESP32 Weather Node with BME280 and MQTT Deep Sleep</a></h3>
+    <p class="card-excerpt">Wire a BME280 sensor over I2C to an ESP32, read temperature, humidity, and barometric pressure, publish JSON via MQTT, and cut idle draw with deep sleep.</p>
+  </div>
+</article>
+<article class="article-card" data-category="programming" data-tutorial="true">
+  
+  <div class="card-body">
+    <div class="card-meta">
+      <a class="tag" href="programming/">Programming</a>
+      <span class="tag tag-tutorial">Tutorial</span>
+      <time datetime="2026-11-28">Nov 28, 2026</time>
+      <span>&middot; 5 min read</span>
+    </div>
+    <h3 class="card-title"><a href="articles/pointers-memory-ownership-raii-c-cpp/">Pointers, Stack vs. Heap Memory, and RAII in C and C++</a></h3>
+    <p class="card-excerpt">Learn why manual malloc/free calls break on early returns and exceptions, and how RAII and std::unique_ptr guarantee deterministic cleanup without garbage collection.</p>
+  </div>
+</article>
+  </div>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <p class="footer-heading">Trace &amp; Thread</p>
+        <p class="footer-copy">Practical engineering notes on programming, embedded electronics, and autonomous flight systems.</p>
+        <p class="footer-meta">Contact: <a href="mailto:editorial@traceandthread.dev">editorial@traceandthread.dev</a></p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Topics</p>
+        <ul class="footer-links">
+          <li><a href="articles/">Articles Index</a></li>
+          <li><a href="blog/">All Articles</a></li>
+          <li><a href="tutorials/">Tutorials</a></li>
+          <li><a href="programming/">Programming</a></li>
+          <li><a href="iot-electronics/">IoT &amp; Electronics</a></li>
+          <li><a href="drone-technology/">Drone Technology</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Site Information</p>
+        <ul class="footer-links">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+          <li><a href="disclaimer.html">Disclaimer</a></li>
+          <li><a href="sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Trace &amp; Thread. Built as a lightweight static publication.</p>
+    </div>
+  </footer>
+  <script src="assets/js/script.js" defer></script>
+</body>
+</html>
