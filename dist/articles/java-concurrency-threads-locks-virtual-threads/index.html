@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java Concurrency Fundamentals: Threads, Synchronized Locks, and Virtual Threads | Trace &amp; Thread</title>
+  <meta name="description" content="Understand thread safety in Java, why count++ causes race conditions, how synchronized and ReentrantLock differ, and when Java 21+ Virtual Threads scale blocking I/O.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://traceandthread.pages.dev/articles/java-concurrency-threads-locks-virtual-threads/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Trace &amp; Thread">
+  <meta property="og:title" content="Java Concurrency Fundamentals: Threads, Synchronized Locks, and Virtual Threads | Trace &amp; Thread">
+  <meta property="og:description" content="Understand thread safety in Java, why count++ causes race conditions, how synchronized and ReentrantLock differ, and when Java 21+ Virtual Threads scale blocking I/O.">
+  <meta property="og:url" content="https://traceandthread.pages.dev/articles/java-concurrency-threads-locks-virtual-threads/">
+  <meta property="og:image" content="https://traceandthread.pages.dev/assets/images/java-platform-vs-virtual-threads.svg">
+  <meta property="article:published_time" content="2026-11-22">
+  <meta property="article:section" content="Programming">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Java Concurrency Fundamentals: Threads, Synchronized Locks, and Virtual Threads | Trace &amp; Thread">
+  <meta name="twitter:description" content="Understand thread safety in Java, why count++ causes race conditions, how synchronized and ReentrantLock differ, and when Java 21+ Virtual Threads scale blocking I/O.">
+  <meta name="twitter:image" content="https://traceandthread.pages.dev/assets/images/java-platform-vs-virtual-threads.svg">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5356297137891029"
+     crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Java Concurrency Fundamentals: Threads, Synchronized Locks, and Virtual Threads",
+  "description": "Understand thread safety in Java, why count++ causes race conditions, how synchronized and ReentrantLock differ, and when Java 21+ Virtual Threads scale blocking I/O.",
+  "image": "https://traceandthread.pages.dev/assets/images/java-platform-vs-virtual-threads.svg",
+  "datePublished": "2026-11-22",
+  "dateModified": "2026-11-22",
+  "author": {
+    "@type": "Organization",
+    "name": "Trace & Thread Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Trace & Thread",
+    "url": "https://traceandthread.pages.dev",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://traceandthread.pages.dev/assets/images/favicon.svg"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://traceandthread.pages.dev/articles/java-concurrency-threads-locks-virtual-threads/"
+  },
+  "articleSection": "Programming",
+  "wordCount": 650
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://traceandthread.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Programming",
+      "item": "https://traceandthread.pages.dev/programming/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Java Concurrency Fundamentals: Threads, Synchronized Locks, and Virtual Threads",
+      "item": "https://traceandthread.pages.dev/articles/java-concurrency-threads-locks-virtual-threads/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="/" aria-label="Trace &amp; Thread Home">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="20" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M7 8h10M12 8v8M7 16h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Trace &amp; Thread</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        Menu
+      </button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/tutorials/">Tutorials</a></li>
+          <li><a href="/programming/">Programming</a></li>
+          <li><a href="/iot-electronics/">IoT &amp; Electronics</a></li>
+          <li><a href="/drone-technology/">Drone Technology</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <article class="article-shell container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/programming/">Programming</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Java Concurrency Fundamentals: Threads, Synchronized Locks, and Virtual Threads</span>
+  </nav>
+
+  <header class="article-header">
+    <div class="article-tags">
+      <a class="tag" href="/programming/">Programming</a>
+      
+    </div>
+    <h1>Java Concurrency Fundamentals: Threads, Synchronized Locks, and Virtual Threads</h1>
+    <p class="article-subtitle">Understand thread safety in Java, why count++ causes race conditions, how synchronized and ReentrantLock differ, and when Java 21+ Virtual Threads scale blocking I/O.</p>
+    <div class="article-meta">
+      <span>By <strong>Trace &amp; Thread Editorial</strong></span>
+      <span>&middot; Published <time datetime="2026-11-22">Nov 22, 2026</time></span>
+      
+      <span>&middot; 3 min read</span>
+    </div>
+  </header>
+
+  <figure class="article-figure">
+    <img src="/assets/images/java-platform-vs-virtual-threads.svg" alt="Architecture diagram contrasting 1:1 OS platform threads with M:N Java Virtual Threads scheduled on carrier threads"
+         width="800" height="400" decoding="async">
+    <figcaption>Platform threads tie each Java thread to an OS kernel thread, whereas Virtual Threads unmount automatically during blocking I/O.</figcaption>
+  </figure>
+
+  <aside class="ad-container" aria-label="Advertisement">
+  <span class="ad-label">Advertisement</span>
+  <div class="ad-slot-box" data-ad-position="article-top-banner">
+    <p class="ad-placeholder-note">Google AdSense display unit (article-top-banner)</p>
+    <!-- Replace the placeholder above with an AdSense ad unit after approval:
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-5356297137891029"
+         data-ad-slot="YOUR_AD_SLOT_ID"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>
+         (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+    -->
+  </div>
+</aside>
+
+  <div class="article-layout">
+    <div class="article-content">
+      <nav class="toc" aria-label="Table of contents">
+  <p class="toc-title">In this article</p>
+  <ol class="toc-list">
+    <li class="toc-main"><a href="#why-count-is-not-thread-safe">Why count++ Is Not Thread-Safe</a></li>
+    <li class="toc-main"><a href="#synchronized-reentrantlock-and-atomics">Synchronized, ReentrantLock, and Atomics</a></li>
+    <li class="toc-main"><a href="#thread-pools-vs-java-21-virtual-threads">Thread Pools vs. Java 21+ Virtual Threads</a></li>
+    <li class="toc-main"><a href="#two-rules-when-adopting-virtual-threads">Two Rules When Adopting Virtual Threads</a></li>
+  </ol>
+</nav>
+      <p>Writing concurrent Java that appears to pass unit tests on a four-core laptop yet drops updates or deadlocks under production load usually traces back to two issues: <strong>missing mutual exclusion</strong> or <strong>missing memory visibility guarantees</strong>. Modern Java offers clear tools for both—from <code>synchronized</code> and <code>AtomicInteger</code> to Virtual Threads introduced in Java 21.</p>
+
+<h2 id="why-count-is-not-thread-safe">Why <code>count++</code> Is Not Thread-Safe</h2>
+<p>Even a single line like <code>count++</code> compiles into three distinct operations in bytecode: read the current integer from memory, add one, and write the new value back. When two threads interleave those three steps, one thread overwrites the other&rsquo;s increment:</p>
+
+<pre><code>public class CounterDemo {
+    private int unsafeCount = 0;
+
+    public void increment() {
+        unsafeCount++; // Read-modify-write race condition across threads
+    }
+}</code></pre>
+
+<p>Marking <code>unsafeCount</code> as <code>volatile</code> does <strong>not</strong> make <code>unsafeCount++</code> atomic. The <code>volatile</code> keyword guarantees visibility across CPU caches (a write by Thread A happens-before a subsequent read by Thread B), which makes it ideal for simple state flags like <code>volatile boolean running</code>, but useless for protecting read-modify-write sequences.</p>
+
+<h2 id="synchronized-reentrantlock-and-atomics">Synchronized, ReentrantLock, and Atomics</h2>
+<p>Choose the simplest synchronization primitive that fits the operation:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Mechanism</th>
+      <th>Best Use Case</th>
+      <th>Key Advantage</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>AtomicInteger</code> / <code>LongAdder</code></td>
+      <td>Single counters, accumulators, lock-free flags</td>
+      <td>Uses CPU compare-and-swap (CAS) without blocking threads</td>
+    </tr>
+    <tr>
+      <td><code>synchronized</code> block</td>
+      <td>Short critical sections protecting multiple fields</td>
+      <td>Concise syntax; JVM releases monitor automatically on return/exception</td>
+    </tr>
+    <tr>
+      <td><code>ReentrantLock</code></td>
+      <td>Timed lock acquisition (<code>tryLock</code>), fairness, multiple conditions</td>
+      <td>Avoids carrier-thread pinning in Java 21&ndash;23 Virtual Threads</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code>import java.util.concurrent.locks.ReentrantLock;
+
+public final class ThreadSafeLedger {
+    private final ReentrantLock lock = new ReentrantLock();
+    private long balanceCents = 0;
+    private long transactionCount = 0;
+
+    public void deposit(long cents) {
+        if (cents &lt;= 0) {
+            throw new IllegalArgumentException("Deposit must be positive");
+        }
+        lock.lock();
+        try {
+            balanceCents += cents;
+            transactionCount++;
+        } finally {
+            lock.unlock();
+        }
+    }
+}</code></pre>
+
+<p>Always place <code>lock.unlock()</code> inside a <code>finally</code> block—an uncaught exception inside the critical section would otherwise leave the lock held permanently, freezing every caller behind it. Notice how this echoes the deterministic scope cleanup motivation behind <a href="/articles/pointers-memory-ownership-raii-c-cpp/">C++ RAII guards</a>.</p>
+
+<h2 id="thread-pools-vs-java-21-virtual-threads">Thread Pools vs. Java 21+ Virtual Threads</h2>
+<p>Historically, each <code>new Thread()</code> mapped 1:1 to an operating system kernel thread, reserving roughly 1 MB of native stack space outside the JVM heap. Spawning 10,000 platform threads to handle concurrent HTTP or database socket calls exhausts memory and swamps OS context-switching.</p>
+<p>Applications worked around this using bounded pools like <code>Executors.newFixedThreadPool(16)</code> or asynchronous callback chains. Java 21 changed that trade-off with <strong>Virtual Threads</strong>: lightweight user-mode threads managed by the JVM and multiplexed across a small <code>ForkJoinPool</code> of OS carrier threads.</p>
+
+<pre><code>import java.time.Duration;
+import java.util.concurrent.Executors;
+
+public class VirtualThreadExample {
+    public static void main(String[] args) {
+        try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+            for (int i = 0; i &lt; 1000; i++) {
+                final int taskId = i;
+                executor.submit(() -&gt; {
+                    Thread.sleep(Duration.ofMillis(200));
+                    return "Completed task " + taskId;
+                });
+            }
+        } // try-with-resources automatically awaits completion and closes executor
+    }
+}</code></pre>
+
+<p>When a virtual thread hits a blocking JDK operation—such as <code>Thread.sleep</code>, <code>Socket.read</code>, or <code>HttpClient.send</code>—the JVM unmounts its stack frames onto the heap and frees the underlying carrier thread to run another virtual thread. All 1,000 tasks above finish in roughly 200 ms total using only a handful of OS threads.</p>
+
+<h2 id="two-rules-when-adopting-virtual-threads">Two Rules When Adopting Virtual Threads</h2>
+<ol>
+  <li><strong>Never pool virtual threads:</strong> Unlike platform threads, virtual threads are cheap to create per request/task and designed to be short-lived. To throttle concurrency toward a downstream database, use a <code>Semaphore</code> instead of a fixed thread pool.</li>
+  <li><strong>Watch CPU-bound tasks and pinning:</strong> Virtual threads speed up <em>blocking I/O</em> concurrency, not raw CPU crunching—keep CPU-heavy matrix math or compression on platform thread pools sized to CPU cores. On JDK 21&ndash;23, prefer <code>ReentrantLock</code> over long-running blocking I/O inside <code>synchronized</code> blocks to prevent pinning the underlying carrier thread (JDK 24 resolved most <code>synchronized</code> pinning cases via JEP 491).</li>
+</ol>
+
+<p>Interested in contrasting JVM Virtual Threads against single-threaded async runtimes? Read our breakdown of <a href="/articles/javascript-event-loop-microtasks-async-await/">JavaScript&rsquo;s event loop and async/await model</a>.</p>
+      <hr class="section-divider">
+      <div class="share-bar" aria-label="Share this article">
+  <span class="share-label">Share:</span>
+  <a class="share-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftraceandthread.pages.dev%2Farticles%2Fjava-concurrency-threads-locks-virtual-threads%2F&amp;text=Java%20Concurrency%20Fundamentals%3A%20Threads%2C%20Synchronized%20Locks%2C%20and%20Virtual%20Threads" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftraceandthread.pages.dev%2Farticles%2Fjava-concurrency-threads-locks-virtual-threads%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  <a class="share-btn" href="https://www.reddit.com/submit?url=https%3A%2F%2Ftraceandthread.pages.dev%2Farticles%2Fjava-concurrency-threads-locks-virtual-threads%2F&amp;title=Java%20Concurrency%20Fundamentals%3A%20Threads%2C%20Synchronized%20Locks%2C%20and%20Virtual%20Threads" target="_blank" rel="noopener noreferrer">Reddit</a>
+  <a class="share-btn" href="mailto:?subject=Java%20Concurrency%20Fundamentals%3A%20Threads%2C%20Synchronized%20Locks%2C%20and%20Virtual%20Threads&amp;body=https%3A%2F%2Ftraceandthread.pages.dev%2Farticles%2Fjava-concurrency-threads-locks-virtual-threads%2F">Email</a>
+  <button class="share-btn copy-link-btn" type="button" data-copy-url="https://traceandthread.pages.dev/articles/java-concurrency-threads-locks-virtual-threads/">Copy link</button>
+  <span class="copy-status" role="status" aria-live="polite"></span>
+</div>
+    </div>
+  </div>
+
+  <aside class="ad-container" aria-label="Advertisement">
+  <span class="ad-label">Advertisement</span>
+  <div class="ad-slot-box" data-ad-position="article-bottom-banner">
+    <p class="ad-placeholder-note">Google AdSense display unit (article-bottom-banner)</p>
+    <!-- Replace the placeholder above with an AdSense ad unit after approval:
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-5356297137891029"
+         data-ad-slot="YOUR_AD_SLOT_ID"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>
+         (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+    -->
+  </div>
+</aside>
+
+  <section class="related-section" aria-label="Related articles">
+    <h2>Related Articles</h2>
+    <div class="grid-3">
+      <article class="article-card" data-category="programming" data-tutorial="false">
+  
+  <div class="card-body">
+    <div class="card-meta">
+      <a class="tag" href="/programming/">Programming</a>
+      
+      <time datetime="2026-11-15">Nov 15, 2026</time>
+      <span>&middot; 3 min read</span>
+    </div>
+    <h3 class="card-title"><a href="/articles/javascript-event-loop-microtasks-async-await/">JavaScript Event Loop, Microtasks, and Async/Await Execution Order</a></h3>
+    <p class="card-excerpt">Trace why Promise callbacks run before setTimeout(fn, 0), how async/await splits functions into microtasks, and how to prevent main-thread starvation.</p>
+  </div>
+</article>
+<article class="article-card" data-category="programming" data-tutorial="true">
+  
+  <div class="card-body">
+    <div class="card-meta">
+      <a class="tag" href="/programming/">Programming</a>
+      <span class="tag tag-tutorial">Tutorial</span>
+      <time datetime="2026-11-28">Nov 28, 2026</time>
+      <span>&middot; 5 min read</span>
+    </div>
+    <h3 class="card-title"><a href="/articles/pointers-memory-ownership-raii-c-cpp/">Pointers, Stack vs. Heap Memory, and RAII in C and C++</a></h3>
+    <p class="card-excerpt">Learn why manual malloc/free calls break on early returns and exceptions, and how RAII and std::unique_ptr guarantee deterministic cleanup without garbage collection.</p>
+  </div>
+</article>
+<article class="article-card" data-category="drone-technology" data-tutorial="true">
+  
+  <div class="card-body">
+    <div class="card-meta">
+      <a class="tag" href="/drone-technology/">Drone Technology</a>
+      <span class="tag tag-tutorial">Tutorial</span>
+      <time datetime="2026-12-06">Dec 6, 2026</time>
+      <span>&middot; 4 min read</span>
+    </div>
+    <h3 class="card-title"><a href="/articles/pixhawk-flight-controller-wiring-gps-calibration/">Pixhawk Flight Controller Setup: Wiring, GPS Calibration, and Pre-Arm Checks</a></h3>
+    <p class="card-excerpt">Configure a Pixhawk flight controller cleanly from bench wiring to outdoor compass calibration, motor direction testing, and troubleshooting pre-arm errors.</p>
+  </div>
+</article>
+    </div>
+  </section>
+</article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <p class="footer-heading">Trace &amp; Thread</p>
+        <p class="footer-copy">Practical engineering notes on programming, embedded electronics, and autonomous flight systems.</p>
+        <p class="footer-meta">Contact: <a href="mailto:editorial@traceandthread.dev">editorial@traceandthread.dev</a></p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Topics</p>
+        <ul class="footer-links">
+          <li><a href="/blog/">All Articles</a></li>
+          <li><a href="/tutorials/">Tutorials</a></li>
+          <li><a href="/programming/">Programming</a></li>
+          <li><a href="/iot-electronics/">IoT &amp; Electronics</a></li>
+          <li><a href="/drone-technology/">Drone Technology</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Site Information</p>
+        <ul class="footer-links">
+          <li><a href="/about/">About Us</a></li>
+          <li><a href="/contact/">Contact Us</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Trace &amp; Thread. Built as a lightweight static publication.</p>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

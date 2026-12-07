@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400" role="img" aria-labelledby="t5 d5">
+  <title id="t5">Java Platform Threads vs Virtual Threads Architecture</title>
+  <desc id="d5">Comparison between 1:1 OS platform threads and M:N Java virtual threads scheduled on ForkJoinPool carrier threads.</desc>
+  <rect width="800" height="400" fill="#ffffff"/>
+  <rect x="20" y="20" width="760" height="360" rx="4" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="48" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#111827">Java Concurrency: Platform Threads (1:1) vs. Virtual Threads (M:N)</text>
+
+  <!-- Left: Platform Threads -->
+  <rect x="48" y="88" width="330" height="256" rx="4" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="68" y="116" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#111827">Platform Threads (1:1 Mapping)</text>
+  <rect x="68" y="138" width="120" height="38" rx="3" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="80" y="162" font-family="Consolas, monospace" font-size="12" fill="#111827">java.lang.Thread</text>
+  <rect x="68" y="190" width="120" height="38" rx="3" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="80" y="214" font-family="Consolas, monospace" font-size="12" fill="#111827">java.lang.Thread</text>
+
+  <line x1="188" y1="157" x2="232" y2="157" stroke="#4b5563" stroke-width="1.5"/>
+  <line x1="188" y1="209" x2="232" y2="209" stroke="#4b5563" stroke-width="1.5"/>
+
+  <rect x="234" y="138" width="124" height="38" rx="3" fill="#f9fafb" stroke="#111827"/>
+  <text x="252" y="162" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827">OS Thread #1</text>
+  <rect x="234" y="190" width="124" height="38" rx="3" fill="#f9fafb" stroke="#111827"/>
+  <text x="252" y="214" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#111827">OS Thread #2</text>
+
+  <text x="68" y="274" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563">&bull; Large fixed stack (~1 MB native memory)</text>
+  <text x="68" y="296" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563">&bull; Blocking I/O stalls an OS kernel thread</text>
+  <text x="68" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563">&bull; Requires bounded ExecutorService pools</text>
+
+  <!-- Right: Virtual Threads -->
+  <rect x="406" y="88" width="346" height="256" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="426" y="116" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1d4ed8">Virtual Threads (Java 21+, M:N)</text>
+
+  <rect x="426" y="138" width="128" height="30" rx="3" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="444" y="158" font-family="Consolas, monospace" font-size="12" fill="#1e40af">VirtualThread-1</text>
+  <rect x="426" y="176" width="128" height="30" rx="3" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="444" y="196" font-family="Consolas, monospace" font-size="12" fill="#1e40af">VirtualThread-2</text>
+  <rect x="426" y="214" width="128" height="30" rx="3" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="444" y="234" font-family="Consolas, monospace" font-size="12" fill="#1e40af">VirtualThread-N</text>
+
+  <line x1="554" y1="153" x2="600" y2="178" stroke="#1d4ed8" stroke-width="1.5"/>
+  <line x1="554" y1="191" x2="600" y2="188" stroke="#1d4ed8" stroke-width="1.5"/>
+  <line x1="554" y1="229" x2="600" y2="198" stroke="#1d4ed8" stroke-width="1.5"/>
+
+  <rect x="602" y="152" width="130" height="72" rx="4" fill="#f9fafb" stroke="#111827"/>
+  <text x="615" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#111827">Carrier Pool</text>
+  <text x="615" y="200" font-family="Consolas, monospace" font-size="11" fill="#4b5563">ForkJoinPool</text>
+  <text x="615" y="216" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#4b5563">(CPU cores)</text>
+
+  <text x="426" y="274" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563">&bull; Unmounts on blocking socket/sleep calls</text>
+  <text x="426" y="296" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563">&bull; Heap-stored stack frames (~KBs, grows dynamically)</text>
+  <text x="426" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563">&bull; Avoid thread pooling; create one per task</text>
+</svg>

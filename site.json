@@ -1,0 +1,34 @@
+{
+  "site_name": "Trace & Thread",
+  "tagline": "Practical engineering notes on programming, embedded electronics, and autonomous flight systems.",
+  "description": "Original tutorials, programming deep dives in C++, Java, and JavaScript, ESP32 hardware builds, and Pixhawk drone engineering guides.",
+  "base_url": "https://traceandthread.pages.dev",
+  "language": "en",
+  "contact_email": "editorial@traceandthread.dev",
+  "author_name": "Trace & Thread Editorial",
+  "adsense_client": "ca-pub-5356297137891029",
+  "copyright_year": "2026",
+  "categories": [
+    {
+      "slug": "programming",
+      "name": "Programming",
+      "short_name": "Programming",
+      "url": "/programming/",
+      "description": "In-depth guides on C, C++, Java, JavaScript, memory safety, concurrency, and software architecture."
+    },
+    {
+      "slug": "iot-electronics",
+      "name": "IoT & Electronics",
+      "short_name": "IoT & Electronics",
+      "url": "/iot-electronics/",
+      "description": "Hands-on ESP32, Arduino, I2C/SPI sensor wiring, low-power design, and MQTT telemetry builds."
+    },
+    {
+      "slug": "drone-technology",
+      "name": "Drone Technology",
+      "short_name": "Drone Technology",
+      "url": "/drone-technology/",
+      "description": "Pixhawk flight controllers, GPS/compass calibration, telemetry links, and multirotor safety checks."
+    }
+  ]
+}

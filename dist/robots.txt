@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://traceandthread.pages.dev/sitemap.xml
