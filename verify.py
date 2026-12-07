@@ -206,7 +206,12 @@ def verify() -> None:
     robots_txt = (DIST_DIR / "robots.txt").read_text(encoding="utf-8")
     assert f"Sitemap: {base}/sitemap.xml" in robots_txt, "robots.txt missing Sitemap directive"
 
-    print(f"VERIFICATION PASSED: {len(html_files)} HTML pages, {len(locs)} sitemap URLs, 0 broken links.")
+    svg_files = sorted(DIST_DIR.rglob("*.svg"))
+    assert len(svg_files) >= 5, "Expected SVG assets in dist/"
+    for svg_path in svg_files:
+        ET.fromstring(svg_path.read_text(encoding="utf-8"))
+
+    print(f"VERIFICATION PASSED: {len(html_files)} HTML pages, {len(locs)} sitemap URLs, {len(svg_files)} SVGs, 0 broken links.")
 
 
 if __name__ == "__main__":

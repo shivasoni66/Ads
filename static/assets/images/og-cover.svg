@@ -8,5 +8,5 @@
   <text x="96" y="255" font-family="Segoe UI, Arial, sans-serif" font-size="60" font-weight="700" fill="#111827">Trace &amp; Thread</text>
   <text x="96" y="320" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#4b5563">Programming, IoT Electronics &amp; Drone Technology</text>
   <line x1="96" y1="380" x2="1104" y2="380" stroke="#e5e7eb" stroke-width="2"/>
-  <text x="96" y="445" font-family="Consolas, monospace" font-size="24" fill="#1d4ed8">C / C++ &bull; Java &bull; JavaScript &bull; ESP32 &bull; Pixhawk</text>
+  <text x="96" y="445" font-family="Consolas, monospace" font-size="24" fill="#1d4ed8">C / C++ • Java • JavaScript • ESP32 • Pixhawk</text>
 </svg>

@@ -6,17 +6,17 @@
   <text x="48" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#111827">Pixhawk Flight Controller Subsystem Architecture</text>
 
   <!-- Center Pixhawk -->
-  <rect x="285" y="122" width="230" height="175" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-  <text x="342" y="156" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#111827">Pixhawk FC</text>
-  <text x="315" y="182" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563">STM32 FMU + IO Coprocessor</text>
-  <text x="315" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563">Redundant IMUs + Barometer</text>
-  <text x="315" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563">EKF3 State Estimator</text>
-  <text x="315" y="268" font-family="Consolas, monospace" font-size="12" fill="#1e40af">Safety Switch &amp; Buzzer</text>
+  <rect x="280" y="122" width="228" height="175" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="336" y="156" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#111827">Pixhawk FC</text>
+  <text x="308" y="182" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563">STM32 FMU + IO Coprocessor</text>
+  <text x="308" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563">Redundant IMUs + Barometer</text>
+  <text x="308" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563">EKF3 State Estimator</text>
+  <text x="308" y="268" font-family="Consolas, monospace" font-size="12" fill="#1e40af">Safety Switch &amp; Buzzer</text>
 
   <!-- Left Top: Power Module -->
   <rect x="48" y="96" width="180" height="68" rx="4" fill="#ffffff" stroke="#d1d5db"/>
   <text x="64" y="122" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">Power Module</text>
-  <text x="64" y="144" font-family="Consolas, monospace" font-size="12" fill="#4b5563">LiPo &rarr; 5.3V + V/I sense</text>
+  <text x="64" y="144" font-family="Consolas, monospace" font-size="12" fill="#4b5563">LiPo → 5.3V + V/I sense</text>
   <line x1="228" y1="138" x2="285" y2="152" stroke="#b45309" stroke-width="2"/>
   <text x="234" y="132" font-family="Consolas, monospace" font-size="11" fill="#b45309">POWER1</text>
 
@@ -35,19 +35,19 @@
   <text x="230" y="268" font-family="Consolas, monospace" font-size="11" fill="#1d4ed8">TELEM1</text>
 
   <!-- Right Top: GPS + Compass -->
-  <rect x="572" y="96" width="180" height="78" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-  <text x="588" y="122" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">GPS + Magnetometer</text>
-  <text x="588" y="142" font-family="Consolas, monospace" font-size="12" fill="#111827">UART (NMEA/UBX)</text>
-  <text x="588" y="160" font-family="Consolas, monospace" font-size="12" fill="#4b5563">I2C Compass (mast)</text>
-  <line x1="515" y1="152" x2="572" y2="138" stroke="#1d4ed8" stroke-width="2"/>
-  <text x="522" y="132" font-family="Consolas, monospace" font-size="11" fill="#1d4ed8">GPS1+I2C</text>
+  <rect x="572" y="96" width="184" height="78" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="586" y="122" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">GPS + Magnetometer</text>
+  <text x="586" y="142" font-family="Consolas, monospace" font-size="12" fill="#111827">UART (NMEA/UBX)</text>
+  <text x="586" y="160" font-family="Consolas, monospace" font-size="12" fill="#4b5563">I2C Compass (mast)</text>
+  <line x1="508" y1="152" x2="572" y2="138" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="514" y="132" font-family="Consolas, monospace" font-size="11" fill="#1d4ed8">GPS1+I2C</text>
 
   <!-- Right Bottom: ESCs & Motors -->
-  <rect x="572" y="218" width="180" height="106" rx="4" fill="#ffffff" stroke="#d1d5db"/>
-  <text x="588" y="244" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">4-in-1 / Individual ESCs</text>
-  <text x="588" y="266" font-family="Consolas, monospace" font-size="12" fill="#4b5563">PWM / DShot600</text>
-  <text x="588" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#b45309">Remove props on bench!</text>
-  <text x="588" y="306" font-family="Consolas, monospace" font-size="12" fill="#4b5563">M1(CCW) M2(CCW) M3 M4(CW)</text>
-  <line x1="515" y1="252" x2="572" y2="262" stroke="#111827" stroke-width="2"/>
-  <text x="518" y="244" font-family="Consolas, monospace" font-size="11" fill="#111827">MAIN 1-4</text>
+  <rect x="572" y="218" width="184" height="106" rx="4" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="586" y="244" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">4-in-1 / Individual ESCs</text>
+  <text x="586" y="266" font-family="Consolas, monospace" font-size="12" fill="#4b5563">PWM / DShot600</text>
+  <text x="586" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#b45309">Remove props on bench!</text>
+  <text x="586" y="306" font-family="Consolas, monospace" font-size="11" fill="#4b5563">M1,M2(CCW) M3,M4(CW)</text>
+  <line x1="508" y1="252" x2="572" y2="262" stroke="#111827" stroke-width="2"/>
+  <text x="513" y="244" font-family="Consolas, monospace" font-size="11" fill="#111827">MAIN 1-4</text>
 </svg>

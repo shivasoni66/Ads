@@ -44,5 +44,5 @@
   <!-- Loop back -->
   <path d="M 665 302 L 665 342 L 150 342 L 150 310" fill="none" stroke="#4b5563" stroke-width="1.5" stroke-dasharray="5 4"/>
   <polygon points="144,312 150,302 156,312" fill="#4b5563"/>
-  <text x="330" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563">Next Event Loop Tick &rarr; Render Opportunity</text>
+  <text x="330" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563">Next Event Loop Tick → Render Opportunity</text>
 </svg>
