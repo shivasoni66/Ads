@@ -1,87 +1,87 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://traceandthread.pages.dev/</loc>
+    <loc>https://shivasoni.me/</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://traceandthread.pages.dev/articles/</loc>
+    <loc>https://shivasoni.me/articles/</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://traceandthread.pages.dev/blog/</loc>
+    <loc>https://shivasoni.me/blog/</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://traceandthread.pages.dev/tutorials/</loc>
+    <loc>https://shivasoni.me/tutorials/</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://traceandthread.pages.dev/programming/</loc>
+    <loc>https://shivasoni.me/programming/</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://traceandthread.pages.dev/iot-electronics/</loc>
+    <loc>https://shivasoni.me/iot-electronics/</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://traceandthread.pages.dev/drone-technology/</loc>
+    <loc>https://shivasoni.me/drone-technology/</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://traceandthread.pages.dev/about.html</loc>
+    <loc>https://shivasoni.me/about.html</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://traceandthread.pages.dev/contact.html</loc>
+    <loc>https://shivasoni.me/contact.html</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://traceandthread.pages.dev/privacy-policy.html</loc>
+    <loc>https://shivasoni.me/privacy-policy.html</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://traceandthread.pages.dev/terms-and-conditions.html</loc>
+    <loc>https://shivasoni.me/terms-and-conditions.html</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://traceandthread.pages.dev/disclaimer.html</loc>
+    <loc>https://shivasoni.me/disclaimer.html</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://traceandthread.pages.dev/articles/pixhawk-flight-controller-wiring-gps-calibration/</loc>
+    <loc>https://shivasoni.me/articles/pixhawk-flight-controller-wiring-gps-calibration/</loc>
     <lastmod>2026-12-06</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://traceandthread.pages.dev/articles/esp32-bme280-mqtt-deep-sleep-weather-node/</loc>
+    <loc>https://shivasoni.me/articles/esp32-bme280-mqtt-deep-sleep-weather-node/</loc>
     <lastmod>2026-12-06</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://traceandthread.pages.dev/articles/pointers-memory-ownership-raii-c-cpp/</loc>
+    <loc>https://shivasoni.me/articles/pointers-memory-ownership-raii-c-cpp/</loc>
     <lastmod>2026-12-05</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://traceandthread.pages.dev/articles/java-concurrency-threads-locks-virtual-threads/</loc>
+    <loc>https://shivasoni.me/articles/java-concurrency-threads-locks-virtual-threads/</loc>
     <lastmod>2026-11-22</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://traceandthread.pages.dev/articles/javascript-event-loop-microtasks-async-await/</loc>
+    <loc>https://shivasoni.me/articles/javascript-event-loop-microtasks-async-await/</loc>
     <lastmod>2026-11-15</lastmod>
     <priority>0.9</priority>
   </url>
